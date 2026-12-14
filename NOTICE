@@ -1,0 +1,13 @@
+Zao (造像) Agent Plugin
+Copyright 2026 Zao (造像)
+
+Portions of the progressive-disclosure MCP plugin structure and creative workflow
+methodologies are adapted from renoise-ai/renoise-plugins-official
+(https://github.com/renoise-ai/renoise-plugins-official), licensed under the
+Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0).
+
+Modifications made for Zao (造像):
+- Adapted exclusively for Zao's Remote MCP v1.0 server (`/mcp` and `/mcp/chatgpt`),
+  image/video generation & editing, Zao Drive persistent material library, deterministic
+  media sandbox, and calibrated visual QA tools.
+- Removed standalone audio-generation workflows and third-party branding.

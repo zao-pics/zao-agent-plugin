@@ -1,0 +1,12 @@
+{
+  "name": "zao",
+  "version": "1.0.0",
+  "description": "造像图像、视频、音频（TTS/SFX/Music）、永久素材库与确定性媒体沙箱插件（远端 MCP v1.0 + OAuth 2.1 + 本地 CLI）。",
+  "author": {
+    "name": "造像",
+    "url": "https://zao.pics"
+  },
+  "homepage": "https://zao.pics",
+  "license": "Apache-2.0",
+  "skills": "./skills/"
+}

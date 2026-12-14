@@ -1,0 +1,52 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "zao",
+  "version": "1.0.0",
+  "description": "造像 AI 视觉、视频与音频制作插件（远端 MCP v1.0 + OAuth 2.1 + 音色库/TTS/SFX/Music + 永久素材库 + 动态技能 + 确定性媒体沙箱 + 本地 CLI）。",
+  "author": {
+    "name": "造像",
+    "url": "https://zao.pics"
+  },
+  "homepage": "https://zao.pics",
+  "license": "Apache-2.0",
+  "skills": "./skills/",
+  "keywords": [
+    "mcp",
+    "image",
+    "video",
+    "audio",
+    "tts",
+    "music",
+    "sfx",
+    "generation",
+    "editing",
+    "reference-to-video",
+    "video-remake",
+    "media-sandbox",
+    "zao",
+    "造像",
+    "生图",
+    "生视频"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "造像",
+        "shortDescription": "图像、视频与音频批量生成、云盘素材与确定性后处理",
+        "longDescription": "通过造像远端 MCP v1.0 服务（OAuth 2.1 自动发现，支持 image/video/audio 分模态权限与月度硬积分上限）按需加载创作方法论、查询实时模型与音色库、以同构 tasks[] 生成前精准估价并批量提交图像/编辑/视频/音频（TTS 含 SRT、SFX、Music 双轨）任务、持久化复用云盘素材、深度视频拉片质检，并执行确定性叠字、抠图、超分与视频拼接。",
+        "developerName": "造像",
+        "category": "Creativity",
+        "websiteURL": "https://zao.pics",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "defaultPrompt": [
+          "查询我的造像账户余额、当前可用模型，并加载商业短片导演方法论。",
+          "帮我先估价并批量生成 3 张 16:9 2K 的极简陶瓷产品主图。",
+          "我想复刻一段本地参考视频的节奏，先给我上传链接并做 Video X-Ray 拆解。"
+        ]
+      }
+    }
+  }
+}
