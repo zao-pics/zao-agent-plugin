@@ -17,7 +17,7 @@ This plugin connects your assistant directly to the **Zao Remote MCP Server** (`
    - Build the exact `tasks[]` array and call `estimate_cost({ tasks })`.
    - Present the itemized and total credit quote clearly and **wait for explicit user confirmation** before calling `create_tasks`.
 3. **Batch submit, wait, and cancel cleanly**:
-   - Call `create_tasks({ tasks })` (1–10 mixed image/edit/video/tts/sfx/music specs per call; accepts `drive:<id>`, `task:<taskId>` including `:clip2` / `:srt` / `:json` / `:lyrics` / `:cover`, or `https://` refs).
+   - Call `create_tasks({ tasks, confirmed: true })` (1–10 mixed image/edit/video/tts/sfx/music specs per call; accepts `drive:<id>`, `task:<taskId>` including `:clip2` / `:srt` / `:json` / `:lyrics` / `:cover`, or `https://` refs).
    - Poll with `wait_tasks({ task_ids, wait_seconds: 25 })` until finished.
    - Use `cancel_tasks({ task_ids })` or `cancel_tasks({ run_id })` to cancel queued/cancellable tasks with automatic credit refund.
 4. **Reuse persistent assets & upload cleanly**:
@@ -25,5 +25,6 @@ This plugin connects your assistant directly to the **Zao Remote MCP Server** (`
    - Call `save_result_as_material` to archive approved hero results permanently into Zao Drive with folder/tags.
    - When the user needs to supply local files in chat, call `request_upload` -> give them the 15-minute upload link -> call `get_upload_session` once uploaded. (Only use `create_upload_url` if running in a terminal/code host that can `curl -X PUT`.)
 5. **Analyze & post-process deterministically**:
-   - Call `analyze_media` for zero-credit image probing, video scene-cut + labeled contact-sheet + Video X-Ray breakdown, or calibrated visual QA (`profile` / `questions`).
-   - Use `render_overlay` for crisp zero-typo multi-locale typography (0 image-generation credits), `remove_background` for alpha-clean PNG cutouts, `upscale_image` for high-DPI enlargement, `concat_videos` for multi-clip assembly, and `sandbox_exec` (when connected to `/mcp`) for custom FFmpeg / Python editing sessions (including voiceover/BGM mixing and SRT subtitle burning).
+   - Image metadata probes are free. Video analysis, QA, sandbox operations, and image utilities may cost credits. Quote with `estimate_cost({ tool })` and include `analysis_mode` (`probe`, `video`, or `qa`) for analysis. Show the price, wait for approval before spending, then pass `confirmed: true`. Requote if parameters change.
+   - Call `analyze_media` for image probing, video scene-cut + labeled contact-sheet + Video X-Ray breakdown, or calibrated visual QA (`profile` / `questions`).
+   - Use `render_overlay` for crisp zero-typo multi-locale typography, `remove_background` for alpha-clean PNG cutouts, `upscale_image` for high-DPI enlargement, `concat_videos` for multi-clip assembly, and `sandbox_exec` (when connected to `/mcp`) for custom FFmpeg / Python editing sessions (including voiceover/BGM mixing and SRT subtitle burning).
